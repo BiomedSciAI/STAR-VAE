@@ -1,10 +1,13 @@
 {
-  "archive": "star_vae_checkpoints_v1.0.0.zip",
-  "version": "1.0.0",
+  "archive": "star_vae_checkpoints_v1.1.0.zip",
+  "version": "1.1.0",
   "root": "checkpoints",
   "default_vocabulary": "vae_pubchem80m/vocab.json",
   "sanitization_defaults": {
-    "attention_heads_by_d_model": {"256": 4, "512": 8},
+    "attention_heads_by_d_model": {
+      "256": 4,
+      "512": 8
+    },
     "lora_alpha": 32,
     "lora_dropout": 0.05
   },
@@ -13,111 +16,175 @@
       "checkpoint": "vae_pubchem80m/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["random-prior", "seed-based"],
+      "protocols": [
+        "random-prior",
+        "seed-guided"
+      ],
       "config_path": null,
       "dataset_family": "PubChem-80M",
       "training_seed": "UNKNOWN",
-      "paper_role": "primary pretrained VAE backbone and generation model",
-      "provenance_caveat": "Historical pretraining config and training seed are not released; exact bitwise reproduction of this last.ckpt is not established."
+      "paper_role": "Primary 89.18M PubChem SELFIES VAE backbone (unconditional, seed-guided, and frozen base for controlled studies)",
+      "provenance_caveat": "Historical pretraining config and training seed are not released; exact bitwise reproduction of this last.ckpt is not established.",
+      "paper_name": "STAR-VAE-PubChem",
+      "paper_study": "Pretrained Backbone",
+      "format": "full",
+      "module_type": "vae"
     },
     "vae_moses": {
       "checkpoint": "vae_moses/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["random-prior", "seed-based"],
+      "protocols": [
+        "random-prior",
+        "seed-guided"
+      ],
       "config_path": "configs/model_vae_train_moses.yaml",
       "dataset_family": "MOSES 1.5M",
       "training_seed": "UNKNOWN",
-      "paper_role": "MOSES-trained comparison VAE",
-      "provenance_caveat": "The current config is a related public protocol; exact historical source revision is not recorded. This checkpoint uses the declared 328-token PubChem SELFIES vocabulary, not the separately archived MOSES SMILES vocabulary."
+      "paper_role": "Historical 7.7M MOSES SELFIES comparison VAE (test-selected)",
+      "provenance_caveat": "The current config is a related public protocol; exact historical source commit is not recorded. This checkpoint uses the declared 328-token PubChem SELFIES vocabulary, not the separately archived MOSES SMILES vocabulary.",
+      "paper_name": "STAR-VAE-MOSES",
+      "paper_study": "Historical MOSES Benchmark",
+      "format": "full",
+      "module_type": "vae"
     },
     "cvae_sa_score": {
       "checkpoint": "cvae_sa_score/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned", "seed-and-label"],
+      "protocols": [
+        "property-conditioned",
+        "seed-and-label"
+      ],
       "config_path": "configs/model_vae_sa_score_minmax_lora_prior.yaml",
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "reported SA-score conditional generation model",
-      "provenance_caveat": "The reported checkpoint used two-stage adaptation; the released config is related but does not establish the exact historical two-stage run or seed."
+      "paper_role": "Historical two-phase SA-score conditional model",
+      "provenance_caveat": "The reported checkpoint used two-stage adaptation; the released config is related but does not establish the exact historical two-stage run or seed.",
+      "paper_name": "Historical SA CVAE (Historical Conditioning Refinement)",
+      "paper_study": "Historical SA Conditioning",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_b3db": {
       "checkpoint": "cvae_b3db/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned", "seed-and-label"],
+      "protocols": [
+        "property-conditioned",
+        "seed-and-label"
+      ],
       "config_path": null,
       "dataset_family": "B3DB",
       "training_seed": "UNKNOWN",
-      "paper_role": "B3DB conditional checkpoint and compatibility example",
-      "provenance_caveat": "Exact historical config, data snapshot, split, and training seed are not released."
+      "paper_role": "Historical B3DB conditional checkpoint and compatibility example",
+      "provenance_caveat": "Exact historical config, data snapshot, split, and training seed are not released.",
+      "paper_name": "Historical B3DB CVAE",
+      "paper_study": "Compatibility Example",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_1syh": {
       "checkpoint": "cvae_1syh/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned"],
+      "protocols": [
+        "property-conditioned"
+      ],
       "config_path": null,
       "dataset_family": "Tartarus 1SYH docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "original 1SYH conditional model and stratified-model initializer",
-      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config."
+      "paper_role": "Original 1SYH conditional model and stratified-model initializer",
+      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config.",
+      "paper_name": "Historical Tartarus 1SYH CVAE (original)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_4lde": {
       "checkpoint": "cvae_4lde/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned"],
+      "protocols": [
+        "property-conditioned"
+      ],
       "config_path": null,
       "dataset_family": "Tartarus 4LDE docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "original 4LDE conditional model and stratified-model initializer",
-      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config."
+      "paper_role": "Original 4LDE conditional model and stratified-model initializer",
+      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config.",
+      "paper_name": "Historical Tartarus 4LDE CVAE (original)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_6y2f": {
       "checkpoint": "cvae_6y2f/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned"],
+      "protocols": [
+        "property-conditioned"
+      ],
       "config_path": null,
       "dataset_family": "Tartarus 6Y2F docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "original 6Y2F conditional model and stratified-model initializer",
-      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config."
+      "paper_role": "Original 6Y2F conditional model and stratified-model initializer",
+      "provenance_caveat": "Exact historical config and training seed are not released; this is distinct from the current stratified config.",
+      "paper_name": "Historical Tartarus 6Y2F CVAE (original)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_1syh_stratified": {
       "checkpoint": "cvae_1syh_stratified/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned-percentile"],
+      "protocols": [
+        "property-conditioned-percentile"
+      ],
       "config_path": "configs/model_vae_1syh_stratified.yaml",
       "dataset_family": "Tartarus 1SYH stratified docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "stratified 1SYH conditional generation checkpoint",
-      "provenance_caveat": "The current config documents the public protocol; exact historical source revision and training seed for this last.ckpt are not established."
+      "paper_role": "Stratified percentile-rank 1SYH conditional docking model",
+      "provenance_caveat": "The current config documents the public protocol; exact historical source commit and training seed for this last.ckpt are not established.",
+      "paper_name": "Historical Tartarus 1SYH CVAE (stratified)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_4lde_stratified": {
       "checkpoint": "cvae_4lde_stratified/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned-percentile"],
+      "protocols": [
+        "property-conditioned-percentile"
+      ],
       "config_path": "configs/model_vae_4lde_stratified.yaml",
       "dataset_family": "Tartarus 4LDE stratified docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "stratified 4LDE conditional generation checkpoint",
-      "provenance_caveat": "The current config documents the public protocol; exact historical source revision and training seed for this last.ckpt are not established."
+      "paper_role": "Stratified percentile-rank 4LDE conditional docking model",
+      "provenance_caveat": "The current config documents the public protocol; exact historical source commit and training seed for this last.ckpt are not established.",
+      "paper_name": "Historical Tartarus 4LDE CVAE (stratified)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "cvae_6y2f_stratified": {
       "checkpoint": "cvae_6y2f_stratified/last.ckpt",
       "vocabulary": "vae_pubchem80m/vocab.json",
       "tokenizer": "SELFIESTokenizer",
-      "protocols": ["label-conditioned-percentile"],
+      "protocols": [
+        "property-conditioned-percentile"
+      ],
       "config_path": "configs/model_vae_6y2f_stratified.yaml",
       "dataset_family": "Tartarus 6Y2F stratified docking",
       "training_seed": "UNKNOWN",
-      "paper_role": "stratified 6Y2F conditional generation checkpoint",
-      "provenance_caveat": "The current config documents the public protocol; exact historical source revision and training seed for this last.ckpt are not established."
+      "paper_role": "Stratified percentile-rank 6Y2F conditional docking model",
+      "provenance_caveat": "The current config documents the public protocol; exact historical source commit and training seed for this last.ckpt are not established.",
+      "paper_name": "Historical Tartarus 6Y2F CVAE (stratified)",
+      "paper_study": "Historical Tartarus Docking",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_ref_selfies_pubchem": {
       "checkpoint": "ablations/ref_selfies_pubchem/last.ckpt",
@@ -126,8 +193,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 SELFIES/PubChem reference ablation",
-      "provenance_caveat": "The exact historical config is unavailable; configs/ablations/sa_reference_public.yaml is a new public reproduction protocol, not the source of this checkpoint."
+      "paper_role": "Reference configuration (SA-Ref) of the historical N(0,I) SA configuration study (Table S7)",
+      "provenance_caveat": "The exact historical config is unavailable; configs/ablations/sa_reference_public.yaml is a new public reproduction protocol, not the source of this checkpoint.",
+      "paper_name": "SA-Ref",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a1_selfies_tokenization_supp": {
       "checkpoint": "ablations/a1_selfies_tokenization_supp/last.ckpt",
@@ -136,8 +207,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample with MOSES-pretrained SELFIES backbone",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical supplementary tokenization/backbone ablation",
-      "provenance_caveat": "Exact historical fine-tuning config is unavailable; this is not the omitted PubChem SMILES-tokenization checkpoint."
+      "paper_role": "Historical Tokenization group: SELFIES supplemental fit",
+      "provenance_caveat": "Exact historical fine-tuning config is unavailable; this is not the omitted PubChem SMILES-tokenization checkpoint.",
+      "paper_name": "Tokenization: SELFIES (supp.)",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a2_deterministic_ae": {
       "checkpoint": "ablations/a2_deterministic_ae/last.ckpt",
@@ -146,8 +221,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 deterministic-autoencoder ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Bottleneck group: deterministic autoencoder (beta=0)",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Bottleneck: Deterministic AE",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a3_no_conditioning": {
       "checkpoint": "ablations/a3_no_conditioning/last.ckpt",
@@ -156,8 +235,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 no-conditioning ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Cond. scope group: no conditioning",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Cond. scope: No conditioning",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a3_encoder_conditioning": {
       "checkpoint": "ablations/a3_encoder_conditioning/last.ckpt",
@@ -166,8 +249,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 encoder-only-conditioning ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Cond. scope group: encoder-only conditioning",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Cond. scope: Encoder only",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a3_decoder_conditioning": {
       "checkpoint": "ablations/a3_decoder_conditioning/last.ckpt",
@@ -176,8 +263,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 decoder-only-conditioning ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Cond. scope group: decoder-only conditioning",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Cond. scope: Decoder only",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a4_frozen_backbone": {
       "checkpoint": "ablations/a4_frozen_backbone/last.ckpt",
@@ -186,8 +277,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 frozen-backbone ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Adaptation group: frozen backbone (no LoRA)",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Adaptation: Frozen backbone",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a4_full_finetune": {
       "checkpoint": "ablations/a4_full_finetune/last.ckpt",
@@ -196,8 +291,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 full-fine-tuning ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical Adaptation group: full fine-tuning",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "Adaptation: Full fine-tuning",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a5_linear_annealing": {
       "checkpoint": "ablations/a5_linear_annealing/last.ckpt",
@@ -206,8 +305,12 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 linear-beta-annealing ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical KL schedule group: linear beta annealing",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "KL schedule: Linear beta schedule",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
     },
     "ablation_a5_fixed_beta": {
       "checkpoint": "ablations/a5_fixed_beta/last.ckpt",
@@ -216,12 +319,3644 @@
       "config_path": null,
       "dataset_family": "PubChem SA-score sample",
       "training_seed": "UNKNOWN",
-      "paper_role": "historical Exp19 fixed-beta ablation",
-      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly."
+      "paper_role": "Historical KL schedule group: fixed beta",
+      "provenance_caveat": "Exact historical config is unavailable; no current public config is asserted to reproduce this checkpoint exactly.",
+      "paper_name": "KL schedule: Fixed beta",
+      "paper_study": "Historical Configuration Study",
+      "format": "full",
+      "module_type": "cvae"
+    },
+    "repr_moses_pretrain_selfies_seed7_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed7/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 7, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 7, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_selfies_seed7_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed7/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 7, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 7, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_selfies_seed13_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed13/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 13, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 13, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_selfies_seed13_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed13/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 13, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 13, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_selfies_seed42_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed42/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 42, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 42, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_selfies_seed42_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/selfies_seed42/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SELFIES (seed 42, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SELFIES (MOSES pretrain, seed 42, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed7_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed7/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 7, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 7, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed7_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed7/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 7, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 7, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed13_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed13/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 13, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 13, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed13_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed13/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 13, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 13, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed42_selected": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed42/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 42, selected checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 42, selected)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_moses_pretrain_smiles_seed42_final": {
+      "checkpoint": "controlled_studies/representation/moses_pretrain/smiles_seed42/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_vae",
+      "format": "full",
+      "study": "representation_pretrain",
+      "protocols": [
+        "random-prior"
+      ],
+      "dataset_family": "MOSES 1.5M (Representation Study matched, 83,580 steps)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched MOSES pretraining STAR-VAE-Small-SMILES (seed 42, final checkpoint; Tables 2 & S4)",
+      "paper_name": "STAR-VAE-Small-SMILES (MOSES pretrain, seed 42, final)",
+      "paper_study": "Representation Study (MOSES Pretraining)"
+    },
+    "repr_sa_adapted_selfies_seed7_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed7/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 7, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 7, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_selfies_seed7_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed7/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 7, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 7, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_selfies_seed13_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed13/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 13, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 13, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_selfies_seed13_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed13/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 13, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 13, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_selfies_seed42_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed42/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 42, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 42, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_selfies_seed42_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/selfies_seed42/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_selfies.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SELFIES (seed 42, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SELFIES (SA-adapted, seed 42, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed7_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed7/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 7, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 7, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed7_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed7/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 7, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 7, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed13_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed13/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 13, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 13, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed13_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed13/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 13, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 13, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed42_selected": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed42/selected.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 42, selected checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 42, selected)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "repr_sa_adapted_smiles_seed42_final": {
+      "checkpoint": "controlled_studies/representation/sa_adapted/smiles_seed42/final.ckpt",
+      "vocabulary": "controlled_studies/vocabs/moses_vocab_smiles.json",
+      "tokenizer": "SMILESTokenizer",
+      "module_type": "masked_cvae",
+      "format": "full",
+      "study": "representation_sa",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Representation Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Representation Study matched SA-adapted STAR-VAE-Small-SMILES (seed 42, final checkpoint; Tables 5 & S15)",
+      "paper_name": "STAR-VAE-Small-SMILES (SA-adapted, seed 42, final)",
+      "paper_study": "Representation Study (SA Adaptation)"
+    },
+    "sa_cond_no_label_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_no_label_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_no_label_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_no_label_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_no_label_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_no_label_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/no_label_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d0",
+      "paper_role": "Conditioning Factorial route No-label (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: No-label (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_film_only_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/film_only_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q0d1",
+      "paper_role": "Conditioning Factorial route FiLM-only (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: FiLM-only (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_only_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_only_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d0",
+      "paper_role": "Conditioning Factorial route Post-only (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post-only (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_post_film_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/post_film_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Conditioning Factorial route Post+FiLM (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Post+FiLM (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_only_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_only_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d0",
+      "paper_role": "Conditioning Factorial route Prior-only (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior-only (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_film_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_film_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q0d1",
+      "paper_role": "Conditioning Factorial route Prior+FiLM (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+FiLM (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_prior_post_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/prior_post_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d0",
+      "paper_role": "Conditioning Factorial route Prior+Post (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Prior+Post (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 7, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 7, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed7_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 7, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 7, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 13, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 13, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed13_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 13, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 13, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 42, selected checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 42, selected)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_cond_full_seed42_final": {
+      "checkpoint": "controlled_studies/sa_conditioning/full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_conditioning",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Conditioning Factorial)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Conditioning Factorial route Full (seed 42, final checkpoint; Table 5, Fig. 2, Tables S9 & S11)",
+      "paper_name": "Conditioning Factorial: Full (seed 42, final)",
+      "paper_study": "Conditioning Factorial"
+    },
+    "sa_pooling_all_positions_post_film_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 7, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 7, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_post_film_seed7_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 7, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 7, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_post_film_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 13, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 13, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_post_film_seed13_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 13, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 13, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_post_film_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 42, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 42, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_post_film_seed42_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_post_film_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Post+FiLM (seed 42, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Post+FiLM (seed 42, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 7, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 7, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed7_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 7, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 7, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 13, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 13, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed13_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 13, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 13, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 42, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 42, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_all_positions_full_seed42_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/all_positions_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "all_positions",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity All-position mean pooling, Full (seed 42, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: All-position mean pooling / Full (seed 42, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 7, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 7, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed7_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 7, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 7, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 13, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 13, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed13_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 13, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 13, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 42, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 42, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_post_film_seed42_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_post_film_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p0q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Post+FiLM (seed 42, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Post+FiLM (seed 42, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 7, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 7, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed7_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 7, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 7, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 13, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 13, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed13_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 13, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 13, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 42, selected checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 42, selected)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_pooling_nonpadding_full_seed42_final": {
+      "checkpoint": "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_pooling_sensitivity",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Encoder-Pooling Sensitivity)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "encoder_pooling": "nonpadding",
+      "source_route_code": "p1q1d1",
+      "paper_role": "Encoder-pooling sensitivity Nonpadding mean pooling, Full (seed 42, final checkpoint; Table S10)",
+      "paper_name": "Encoder-Pooling Sensitivity: Nonpadding mean pooling / Full (seed 42, final)",
+      "paper_study": "Encoder-Pooling Sensitivity"
+    },
+    "sa_schedule_joint_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 7, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 7, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_joint_seed7_final": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 7, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 7, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_joint_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 13, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 13, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_joint_seed13_final": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 13, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 13, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_joint_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 42, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 42, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_joint_seed42_final": {
+      "checkpoint": "controlled_studies/sa_schedules/joint_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_a",
+      "paper_role": "Adaptation-Schedule Study policy Joint (seed 42, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Joint (seed 42, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 7, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 7, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed7_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 7, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 7, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 13, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 13, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed13_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 13, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 13, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 42, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 42, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_freeze_seed42_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_freeze_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_b",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Freeze (seed 42, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Freeze (seed 42, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 7, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 7, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed7_final": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 7, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 7, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 13, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 13, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed13_final": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 13, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 13, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 42, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 42, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_cond_only_seed42_final": {
+      "checkpoint": "controlled_studies/sa_schedules/cond_only_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_c",
+      "paper_role": "Adaptation-Schedule Study policy Cond-Only (seed 42, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Cond-Only (seed 42, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed7_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 7, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 7, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed7_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 7, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 7, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed13_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 13, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 13, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed13_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 13, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 13, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed42_selected": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 42, selected checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 42, selected)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "sa_schedule_staged_joint_seed42_final": {
+      "checkpoint": "controlled_studies/sa_schedules/staged_joint_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "sa_schedules",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "PubChem SA-score matched split (Adaptation-Schedule Study)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "source_schedule_code": "arm_d",
+      "paper_role": "Adaptation-Schedule Study policy Staged-Joint (seed 42, final checkpoint; Tables 7 & S12)",
+      "paper_name": "Adaptation-Schedule Study: Staged-Joint (seed 42, final)",
+      "paper_study": "Adaptation-Schedule Study"
+    },
+    "chembl_ABL1_full_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_full_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_full_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_full_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_full_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_full_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Full (true labels) (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_nolabel_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_nolabel_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 No-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): No-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_ABL1_shuffled_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL ABL1 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity ABL1 Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (ABL1): Shuffled-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_full_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Full (true labels) (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_nolabel_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_nolabel_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 No-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): No-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_BRD4_shuffled_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/BRD4_shuffled_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL BRD4 measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity BRD4 Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (BRD4): Shuffled-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_full_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Full (true labels) (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_nolabel_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_nolabel_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL No-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): No-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_GRL_shuffled_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/GRL_shuffled_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL GRL measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity GRL Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (GRL): Shuffled-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_full_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_full_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Full (true labels) (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Full (true labels) (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_nolabel_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_nolabel_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease No-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): No-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed7_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed7/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 7, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed7_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed7/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 7,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 7, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 7, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed13_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed13/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 13, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed13_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed13/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 13,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 13, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 13, final)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed42_selected": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed42/selected.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "selected",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, selected checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 42, selected)",
+      "paper_study": "Measured-Activity Study"
+    },
+    "chembl_hiv1protease_shuffled_seed42_final": {
+      "checkpoint": "controlled_studies/chembl_bioactivity/hiv1protease_shuffled_seed42/final.delta.pt",
+      "vocabulary": "vae_pubchem80m/vocab.json",
+      "tokenizer": "SELFIESTokenizer",
+      "module_type": "cvae",
+      "format": "delta",
+      "base_model": "vae_pubchem80m",
+      "study": "chembl_bioactivity",
+      "hardware": "NVIDIA A30 (bf16-mixed)",
+      "protocols": [
+        "property-conditioned"
+      ],
+      "dataset_family": "ChEMBL HIV-1 protease measured IC50 split (unified A30 cohort)",
+      "training_seed": 42,
+      "checkpoint_kind": "final",
+      "paper_role": "Measured ChEMBL Bioactivity HIV-1 protease Shuffled-label (NVIDIA A30 bf16-mixed, seed 42, final checkpoint; Table 8, Table S14)",
+      "paper_name": "Measured Activity (HIV-1 protease): Shuffled-label (seed 42, final)",
+      "paper_study": "Measured-Activity Study"
     }
   },
   "additional_files": [
     "vae_pubchem80m/vocab.json",
-    "vae_moses/smiles_vocab_moses.json"
+    "vae_moses/smiles_vocab_moses.json",
+    "controlled_studies/vocabs/moses_vocab_selfies.json",
+    "controlled_studies/vocabs/moses_vocab_smiles.json",
+    "controlled_studies/vocabs/moses_active_tokens_selfies.json",
+    "controlled_studies/vocabs/moses_active_tokens_smiles.json"
   ]
 }

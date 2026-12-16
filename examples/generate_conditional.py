@@ -13,7 +13,7 @@ Two generation modes
    condition on a target label.  Produces analogues near the input molecule
    that are nudged toward the desired property value.
 
-Supported fine-tuned checkpoints (see CHECKPOINTS.md)
+Supported fine-tuned checkpoints (see docs/checkpoints_and_results.md)
 -----------------------------------------------------
   Checkpoint                          Target property    Label range
   ─────────────────────────────────── ────────────────   ──────────────────────

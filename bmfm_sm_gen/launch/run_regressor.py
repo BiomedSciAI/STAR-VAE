@@ -2,19 +2,15 @@
 """
 run_regressor.py
 ================
-STATUS : NEW, Launch script for Experiment 15 (Controllability Evaluation)
-PURPOSE: Train an XGBoost regressor on Morgan fingerprints for any
-         SMILES+label CSV dataset. Used by exp15 to build independent
-         property predictors for B3DB and Tartarus (1SYH / 4LDE / 6Y2F).
-
-         Also reusable by exp14 and any future fingerprint-based regression.
+Train an XGBoost regressor on Morgan fingerprints for any SMILES+label CSV
+dataset (e.g., building property predictors for B3DB or Tartarus targets).
 
 Usage:
     python bmfm_sm_gen/launch/run_regressor.py \\
         --dataset PATH \\
         --smiles-col smiles \\
         --label-col  y_normalized_minmax \\
-        --output-dir paper_results/exp15_controllability/xgboost/b3db
+        --output-dir outputs/xgboost/b3db
 
 Outputs (in --output-dir):
     xgboost_model.json        XGBoost booster checkpoint
@@ -45,7 +41,7 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# Morgan fingerprint generator (radius=2, 2048-bit), same as exp14
+# Morgan fingerprint generator (radius=2, 2048-bit)
 _FP_GEN = GetMorganGenerator(radius=2, fpSize=2048)
 
 

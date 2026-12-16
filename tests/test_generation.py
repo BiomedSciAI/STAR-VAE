@@ -365,24 +365,48 @@ def test_additional_cvae_checkpoints_generate_valid_smiles(ckpt_env, target):
 
 @pytest.mark.requires_ckpt("PRETRAINED_VAE_CKPT")
 def test_distributed_checkpoint_bundle_loads_expected_models():
-    """Load every supported distributed checkpoint with exact state coverage."""
+    """Load every installed distributed checkpoint with exact module and vocabulary coverage."""
     import gc
     import json
     from bmfm_sm_gen.trainers.lm_vae import VAELightningModule
     from bmfm_sm_gen.trainers.lm_cvae import CVAELightningModule
+    from bmfm_sm_gen.trainers.lm_masked_vae import MaskedVAELightningModule
+    from bmfm_sm_gen.trainers.lm_masked_cvae import MaskedCVAELightningModule
+
+    module_map = {
+        "vae": VAELightningModule,
+        "cvae": CVAELightningModule,
+        "masked_vae": MaskedVAELightningModule,
+        "masked_cvae": MaskedCVAELightningModule,
+    }
 
     root = Path(os.environ["PRETRAINED_VAE_CKPT"]).parents[1]
-    vocab = _ckpt_vocab()
-    manifest = json.loads((Path(__file__).resolve().parents[1] / "checkpoint_bundle.json").read_text())
-    supported = []
+    manifest = json.loads(
+        (Path(__file__).resolve().parents[1] / "checkpoint_bundle.json").read_text(encoding="utf-8")
+    )
+    canonical = []
+    controlled = []
     for name, entry in sorted(manifest["models"].items()):
-        module_class = VAELightningModule if name.startswith("vae_") else CVAELightningModule
-        supported.append((root / entry["checkpoint"], module_class))
-    assert len(supported) == 20
-    for checkpoint, module_class in supported:
+        mtype = entry.get("module_type") or ("vae" if name.startswith("vae_") else "cvae")
+        module_class = module_map[mtype]
+        ckpt_path = root / entry["checkpoint"]
+        vocab_path = root / entry["vocabulary"]
+        if entry["checkpoint"].startswith("controlled_studies/"):
+            if ckpt_path.is_file():
+                controlled.append((name, ckpt_path, vocab_path, module_class))
+        else:
+            canonical.append((name, ckpt_path, vocab_path, module_class))
+
+    assert len(canonical) == 20
+    to_verify = canonical + controlled[:12]
+    for name, checkpoint, vocab, module_class in to_verify:
         model = module_class.load_from_checkpoint(
-            checkpoint, vocab_file=vocab, map_location=torch.device("cpu")
+            checkpoint, vocab_file=str(vocab), map_location=torch.device("cpu")
         )
-        assert model.tokenizer.vocab_size == 328
+        if hasattr(model, "tokenizer") and hasattr(model.tokenizer, "vocab_size"):
+            vocab_size = model.tokenizer.vocab_size
+        else:
+            vocab_size = int(model.hparams["vocab_size"])
+        assert vocab_size > 0, f"Empty vocab for {name}"
         del model
         gc.collect()

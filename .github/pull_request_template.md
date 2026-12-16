@@ -12,5 +12,5 @@ Describe the problem and the smallest change that resolves it.
 
 - [ ] No credentials, private paths, restricted data, checkpoints, or generated artifacts were added
 - [ ] Data provenance, splits, seeds, metrics, and denominators are documented where relevant
-- [ ] Random-prior, seed-based, label-conditioned, and CFG modes are named accurately
+- [ ] Random-prior, seed-guided, property-conditioned, and CFG modes are named accurately
 - [ ] External dependencies and runtime or hardware requirements are disclosed

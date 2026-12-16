@@ -65,7 +65,75 @@ def add_lora_adapters(
 
 def freeze_backbone_except_lora(model: nn.Module):
     for n, p in model.named_parameters():
-        # if "transformer_encoder" in n or "transformer_decoder" in n:
         if "lora_" not in n and 'modulation' not in n and 'latent_to_hidden' not in n:
             p.requires_grad_(False)
-        
+
+
+CVAE_TRAINABLE_GROUPS = (
+    "encoder_lora", "decoder_lora", "posterior_heads", "latent_to_hidden",
+    "posterior_label", "decoder_conditioning", "conditional_prior",
+    "encoder_backbone", "decoder_backbone",
+)
+
+
+def set_cvae_trainable_modules(model: nn.Module, groups: list[str]) -> dict:
+    """Set an explicit policy without removing adapters or changing routing.
+
+    Only linear1/linear2 adapters are effective in the historical Transformer
+    blocks. MultiheadAttention reads out_proj.weight directly and bypasses its
+    LoRALinear.forward, so out_proj adapters remain frozen in every policy.
+    """
+    if not isinstance(groups, list) or any(not isinstance(g, str) for g in groups):
+        raise TypeError("trainable_modules must be a list of group names")
+    unknown = set(groups) - set(CVAE_TRAINABLE_GROUPS)
+    if unknown or len(groups) != len(set(groups)):
+        raise ValueError(f"Unknown or duplicate trainable groups: {groups}")
+    if model.posterior_conditioning is None or model.decoder_conditioning is None:
+        raise ValueError("Explicit trainability requires explicit posterior/decoder flags")
+    enabled_routes = {
+        "posterior_label": model.posterior_conditioning,
+        "decoder_conditioning": model.decoder_conditioning,
+        "conditional_prior": model.use_conditional_prior,
+    }
+    for group, enabled in enabled_routes.items():
+        if group in groups and not enabled:
+            raise ValueError(f"Cannot train disabled label route: {group}")
+    prefixes = {
+        "posterior_heads": ("encoder_fc_mu.", "encoder_fc_logvar."),
+        "latent_to_hidden": ("latent_to_hidden.",),
+        "posterior_label": ("label_to_dmodel.",),
+        "decoder_conditioning": ("modulation.",),
+        "conditional_prior": ("conditional_prior_mu.", "conditional_prior_logvar."),
+    }
+    members = {group: [] for group in CVAE_TRAINABLE_GROUPS}
+    assignments = {}
+    for name, param in model.named_parameters():
+        group = None
+        if "lora_" in name:
+            if ".linear1.lora_" in name or ".linear2.lora_" in name:
+                group = "encoder_lora" if name.startswith("encoder.") else "decoder_lora"
+        elif name.startswith("encoder."):
+            group = "encoder_backbone"
+        elif name.startswith("decoder."):
+            group = "decoder_backbone"
+        else:
+            group = next((g for g, starts in prefixes.items() if name.startswith(starts)), None)
+        assignments[name] = group
+        if group is not None:
+            members[group].append(name)
+    for group in groups:
+        if not members[group]:
+            raise ValueError(f"Trainable group has no parameters: {group}")
+    # Validate everything before modifying requires_grad, including on transition.
+    for name, param in model.named_parameters():
+        param.requires_grad_(assignments[name] in groups)
+        param.grad = None
+    parameters = dict(model.named_parameters())
+    return {
+        "groups": {g: {"names": members[g], "numel": sum(parameters[n].numel() for n in members[g])}
+                   for g in groups},
+        "trainable_numel": sum(p.numel() for p in parameters.values() if p.requires_grad),
+        "total_numel": sum(p.numel() for p in parameters.values()),
+        "frozen_attention_adapter_numel": sum(p.numel() for n, p in parameters.items()
+                                              if "out_proj.lora_" in n),
+    }

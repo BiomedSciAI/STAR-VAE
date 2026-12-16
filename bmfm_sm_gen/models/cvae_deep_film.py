@@ -1,13 +1,13 @@
 """
 cvae_deep_film.py
-==================
-Exp17-A: ConditionalDeepFiLMVAE
-================================
+=================
+ConditionalDeepFiLMVAE
+======================
 Extension of ConditionalTransformerVAE that injects the conditioning label y* at
 EVERY decoder cross-attention layer via a dedicated "label memory token", rather than
 only modulating the latent vector z once before decoding.
 
-Design decision (see README.md):
+Design summary:
   - A single extra memory position `label_token = label_token_proj(y*)` is appended
     to the latent-derived memory before every decoder forward pass.
   - Memory shape changes from (max_len, B, d_model) → (max_len+1, B, d_model).
@@ -131,7 +131,7 @@ class ConditionalDeepFiLMVAE(nn.Module):
         # ── FiLM modulation (latent side, retained for compat + additional signal) ─
         self.modulation = LatentFiLM(latent_dim, num_tasks)
 
-        # ── NEW: Label token projection for deep decoder injection ────────────
+        # ── Label token projection for deep decoder injection ─────────────────
         # Projects scalar label y* → d_model-dimensional token appended to memory.
         # Initialised near-zero so model starts at baseline behaviour.
         self.label_token_proj = nn.Linear(num_tasks, d_model, bias=True)

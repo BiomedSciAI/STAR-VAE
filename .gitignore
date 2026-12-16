@@ -19,6 +19,7 @@ var/
 
 # ── uv / venv ─────────────────────────────────────────────────────────────────
 .venv/
+.venv-*/
 venv/
 env/
 ENV/
@@ -73,6 +74,7 @@ outputs/
 output*/
 checkpoints/
 paper_results/
+papers/
 correlation_analysis_results/
 correlation_analysis_results_chembl/
 fingerprint_*/
@@ -93,6 +95,7 @@ data_root/
 star_vae_checkpoints.zip
 star_vae_checkpoints_v1.0.0.zip
 star_vae_checkpoints_v*.zip
+star_vae_paper_results_v*.zip
 *.tar
 *.tar.gz
 *.tgz
@@ -131,30 +134,10 @@ instance/
 .webassets-cache
 tmpyaml/
 guacomol_gd/
-sow32/
-
-# Internal-only directories (not for public release)
-papers/
-legacy_project_files/
-.bob
-_unused_data
-
-# Internal review/orchestration files (not part of the released software)
-.opencode/
-opencode.json
-AGENTS.md
-OSS_RELEASE_REVIEW.md
-film-revision.md
-
-# Internal scheduler and manuscript-revision utilities
-bmfm_sm_gen/scripts/revision_*.py
-bmfm_sm_gen/scripts/revision_*.sh
-bmfm_sm_gen/scripts/*_lsf.sh
-bmfm_sm_gen/scripts/*_submit*.sh
-tests/test_revision_*.py
 
 # Historical one-off experiment scripts not included in the supported release
 bmfm_sm_gen/scripts/*.py
+bmfm_sm_gen/scripts/*.sh
 !bmfm_sm_gen/scripts/__init__.py
 !bmfm_sm_gen/scripts/exp02_run_moses_full_metrics.py
 !bmfm_sm_gen/scripts/exp16_prep_stratified_tartarus.py
@@ -166,11 +149,6 @@ bmfm_sm_gen/scripts/*.py
 !bmfm_sm_gen/scripts/exp19_train_ablation.py
 !bmfm_sm_gen/scripts/exp19_generate_ablation.py
 !bmfm_sm_gen/scripts/exp19_evaluate_ablation.py
-!bmfm_sm_gen/scripts/revision_b2_sa_denominators.py
-!bmfm_sm_gen/scripts/revision_c1_docking_attempt_level.py
-!bmfm_sm_gen/scripts/revision_c2_ablation_uncertainty.py
-!bmfm_sm_gen/scripts/revision_c3_rebuild_rediscovery_table.py
-!bmfm_sm_gen/scripts/revision_c4_recompute_docking_summary.py
 
 # Local backups and temporary files
 *.bak
