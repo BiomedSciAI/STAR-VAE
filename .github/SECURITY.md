@@ -13,12 +13,13 @@ No guaranteed response or remediation timeline is currently published.
 ## Checkpoint and Data Trust
 
 PyTorch checkpoints may contain pickle data, and loading an untrusted `.ckpt`
-can execute code. Only load checkpoints from trusted sources. The public
-checkpoint archive tested for this release has its SHA-256 recorded in the
-installer and README. A matching digest checks integrity against that tested
-file, but users must still trust the publication channel and maintainers. The
-archive's stated OpenMDW license and provenance metadata do not make pickle
-deserialization safe or replace publisher-side institutional rights confirmation.
+or `.delta.pt` file can execute code. Only load checkpoints from trusted
+sources. The public checkpoint archive tested for this release has its SHA-256
+recorded in the installer and [README.md](../README.md). A matching digest
+checks integrity against that tested file, but users must still trust the
+publication channel and maintainers. The archive's stated OpenMDW license and
+provenance metadata do not make pickle deserialization safe or replace
+publisher-side institutional rights confirmation.
 
 The primary generation interfaces also print this trust warning immediately
 before loading a checkpoint.

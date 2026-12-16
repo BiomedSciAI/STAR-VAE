@@ -1,7 +1,6 @@
 import logging
 import hashlib
 import json
-import os
 from pathlib import Path
 import torch
 import torch.nn as nn
@@ -10,7 +9,9 @@ from rdkit import Chem
 import math
 import selfies as sf
 
-from bmfm_sm_gen.models.layers import add_lora_adapters, freeze_backbone_except_lora
+from bmfm_sm_gen.models.layers import (
+    add_lora_adapters, freeze_backbone_except_lora, set_cvae_trainable_modules,
+)
 from bmfm_sm_gen.trainers.lm_vae import (
     VAELightningModule,
     _sample_from_logits,
@@ -20,6 +21,10 @@ from bmfm_sm_gen.utils.conditional_evaluation import (
     prepare_validation_info,
     run_conditional_generation_evaluation_compute_prop,
     run_validation_distribution_match,
+)
+from bmfm_sm_gen.utils.delta_checkpoint import (
+    is_delta_checkpoint,
+    reconstruct_full_checkpoint,
 )
 from bmfm_sm_gen.utils.trainer_utils import draw_labeled_molecule_grid
 
@@ -34,8 +39,19 @@ class CVAELightningModule(VAELightningModule):
         strict=True,
         **kwargs,
     ):
-        """Load released CVAE checkpoints using state shapes as ground truth."""
-        checkpoint = torch.load(checkpoint_path, map_location=map_location or "cpu")
+        """Load released CVAE checkpoints (full .ckpt or base-referenced .delta.pt)."""
+        base_checkpoint_path = kwargs.pop("base_checkpoint_path", None)
+        verify_delta_sha256 = kwargs.pop("verify_delta_sha256", True)
+        checkpoint = torch.load(
+            checkpoint_path, map_location=map_location or "cpu", weights_only=False
+        )
+        if is_delta_checkpoint(checkpoint):
+            checkpoint = reconstruct_full_checkpoint(
+                checkpoint,
+                delta_path=checkpoint_path,
+                base_checkpoint_path=base_checkpoint_path,
+                verify_sha256=verify_delta_sha256,
+            )
         state = checkpoint.get("state_dict", checkpoint)
         hparams = dict(checkpoint.get("hyper_parameters") or {})
         if hparams_file:
@@ -84,6 +100,9 @@ class CVAELightningModule(VAELightningModule):
             "use_vae": model_params.get("use_vae", True),
         }
         inferred.update({k: v for k, v in model_params.items() if k in inferred})
+        for key in ("posterior_conditioning", "decoder_conditioning"):
+            if key in model_params:
+                inferred[key] = model_params[key]
         inferred["max_len"] = shape(pe_key)[1] - 1
         inferred.pop("vocab_size", None)
         inferred.pop("padding_idx", None)
@@ -139,6 +158,9 @@ class CVAELightningModule(VAELightningModule):
             "use_property_prediction", "lambda_prop", "freeze_backbone",
             "use_lagrangian_vae", "kl_target", "kl_tolerance", "lagrange_lr",
             "use_dimension_wise_kl", "min_kl_per_dim",
+            "posterior_conditioning", "decoder_conditioning", "trainable_modules",
+            "fixed_validation_noise", "validation_noise_seed",
+            "run_generation_validation", "validation_property",
         }
         init_kwargs = {
             key: value for key, value in hparams.items() if key in supported_init_keys
@@ -193,7 +215,7 @@ class CVAELightningModule(VAELightningModule):
         label_norm: str = "minmax",
         num_bins: int = 10,
         samples_per_bin: int = 100,
-        # New hyperparameters for Priority 1 improvements
+        # KL annealing, free-bits, and auxiliary-loss hyperparameters
         use_cyclical_annealing: bool = False,
         n_cycles: int = 4,
         ratio: float = 0.5,
@@ -205,21 +227,50 @@ class CVAELightningModule(VAELightningModule):
         lambda_prop: float = 0.1,
         # A4 ablation: freeze entire backbone (no LoRA), only conditioning modules trainable
         freeze_backbone: bool = False,
-        # Tier 1: Lagrangian VAE parameters
+        # Lagrangian VAE parameters
         use_lagrangian_vae: bool = False,
         kl_target: float = 1.5,
         kl_tolerance: float = 0.3,
         lagrange_lr: float = 0.01,
-        # Tier 1: Dimension-wise KLD parameters
+        # Dimension-wise KLD parameters
         use_dimension_wise_kl: bool = False,
         min_kl_per_dim: float = 0.01,
         run_generation_validation: bool = False,
         validation_property: str = "sa_score",
+        posterior_conditioning: bool | None = None,
+        decoder_conditioning: bool | None = None,
+        trainable_modules: list[str] | None = None,
+        fixed_validation_noise: bool = False,
+        validation_noise_seed: int = 2026,
     ):
+        model_params = dict(model_params)
+        # Also accept explicit route flags in the existing model_params layout.
+        if posterior_conditioning is None:
+            posterior_conditioning = model_params.get("posterior_conditioning")
+        if decoder_conditioning is None:
+            decoder_conditioning = model_params.get("decoder_conditioning")
+        explicit_controls = (
+            posterior_conditioning is not None or decoder_conditioning is not None
+            or fixed_validation_noise or trainable_modules is not None
+        )
+        if explicit_controls:
+            if model_class != "bmfm_sm_gen.models.cvae.ConditionalTransformerVAE":
+                raise ValueError("Explicit conditioning controls currently support ConditionalTransformerVAE only")
+        if trainable_modules is not None and freeze_backbone:
+            raise ValueError("Use trainable_modules or legacy freeze_backbone, not both")
+        if fixed_validation_noise and run_generation_validation:
+            raise ValueError("Fixed validation must disable RNG-consuming generation hooks")
+        if (isinstance(validation_noise_seed, bool) or not isinstance(validation_noise_seed, int)
+                or not 0 <= validation_noise_seed < 2**63):
+            raise ValueError("validation_noise_seed must be a nonnegative 63-bit integer")
+        if posterior_conditioning is not None:
+            model_params["posterior_conditioning"] = posterior_conditioning
+        if decoder_conditioning is not None:
+            model_params["decoder_conditioning"] = decoder_conditioning
         model_params["use_conditional_prior"] = use_conditional_prior
         model_params["modulation_scheme"] = modulation_scheme
         model_params["lora"] = lora  # Pass lora config to model
-        model_params["use_property_prediction"] = use_property_prediction  # Priority 1
+        model_params["use_property_prediction"] = use_property_prediction
         # Snapshot max_len BEFORE super().__init__ increments it (+1 in lm_vae.py).
         # save_hyperparameters() below must store the original value so that
         # load_from_checkpoint → __init__ replay doesn't double-increment.
@@ -237,8 +288,13 @@ class CVAELightningModule(VAELightningModule):
             model_params["max_len"] = _max_len_orig
         self.use_conditional_prior = use_conditional_prior
         self.lora = lora  # Store lora configuration for inference
+        self.posterior_conditioning = posterior_conditioning
+        self.decoder_conditioning = decoder_conditioning
+        self.trainable_modules = None if trainable_modules is None else list(trainable_modules)
+        self.fixed_validation_noise = fixed_validation_noise
+        self.validation_noise_seed = validation_noise_seed
         
-        # Store Priority 1 improvement hyperparameters
+        # Store KL annealing, free-bits, and auxiliary-loss hyperparameters
         self.use_cyclical_annealing = use_cyclical_annealing
         self.n_cycles = n_cycles
         self.ratio = ratio
@@ -291,7 +347,8 @@ class CVAELightningModule(VAELightningModule):
                 add_lora_adapters(
                     self.model.decoder, r=lora_r, alpha=lora_alpha, dropout=lora_dropout
                 )
-            freeze_backbone_except_lora(self.model)
+            if trainable_modules is None:
+                freeze_backbone_except_lora(self.model)
         elif freeze_backbone:
             # A4-frozen: freeze encoder + decoder transformer blocks;
             # keep conditioning modules (FiLM, conditional_prior, label_to_dmodel,
@@ -303,6 +360,10 @@ class CVAELightningModule(VAELightningModule):
             trainable = sum(p.numel() for p in self.model.parameters() if p.requires_grad)
             total = sum(p.numel() for p in self.model.parameters())
             logging.info(f"A4-frozen: {trainable:,} / {total:,} parameters trainable")
+
+        self.trainability_report = None
+        if trainable_modules is not None:
+            self.set_trainable_modules(trainable_modules)
 
         for name, param in self.model.named_parameters():
             if param.requires_grad:
@@ -326,6 +387,31 @@ class CVAELightningModule(VAELightningModule):
             self.label_points_uniform = None
 
         self.save_hyperparameters(ignore=["model", "tokenizer", "mse", "loss_fn"])
+
+    def set_trainable_modules(self, groups: list[str]):
+        """Apply a stage policy; the caller must rebuild/reset its optimizer."""
+        report = set_cvae_trainable_modules(self.model, groups)
+        self.trainable_modules = list(groups)
+        self.trainability_report = report
+        self.hparams["trainable_modules"] = list(groups)
+        return report
+
+    def configure_optimizers(self):
+        if self.trainable_modules is None:
+            return super().configure_optimizers()
+        parameters = [p for p in self.model.parameters() if p.requires_grad]
+        if self.use_lagrangian_vae:
+            parameters.append(self.log_lagrange_mult)
+        if not parameters:
+            raise ValueError("The explicit training policy has no trainable parameters")
+        return torch.optim.Adam(parameters, lr=self.learning_rate)
+
+    def _validation_noise(self, batch_idx: int, batch_size: int):
+        # A local CPU generator is independent of global CPU/CUDA RNG streams.
+        # Callers relying on deterministic validation should keep validation order and batching fixed.
+        generator = torch.Generator(device="cpu")
+        generator.manual_seed((self.validation_noise_seed + batch_idx) % (2**63))
+        return torch.randn(batch_size, self.model.latent_dim, generator=generator).to(self.device)
 
     def get_cyclical_beta(self, step: int, total_steps: float) -> float:
         """
@@ -415,12 +501,20 @@ class CVAELightningModule(VAELightningModule):
         
         return kl_per_dim_mean, total_penalty
     
-    def _shared_step(self, batch, tag: str):
+    def _shared_step(self, batch, tag: str, batch_idx: int = 0):
         seq = batch["input_ids"]
         y_lbl = batch["labels"].float()
         src, tgt = seq[:, :-1], seq[:, 1:]
 
-        out, mu, logvar = self.model(src, src, y_lbl)
+        eps = None
+        if tag == "val" and self.fixed_validation_noise:
+            if self.model.training:
+                raise RuntimeError("Fixed validation requires eval mode (no dropout)")
+            eps = self._validation_noise(batch_idx, seq.size(0))
+        if eps is None:
+            out, mu, logvar = self.model(src, src, y_lbl)
+        else:
+            out, mu, logvar = self.model(src, src, y_lbl, eps=eps)
 
         recon = self.loss_fn(out.view(-1, out.size(-1)), tgt.reshape(-1))
 
@@ -462,7 +556,16 @@ class CVAELightningModule(VAELightningModule):
         effective_schedule = self.beta_schedule if hasattr(self, "beta_schedule") else (
             "cyclical" if self.use_cyclical_annealing else "linear"
         )
-        if effective_schedule == "cyclical":
+        standalone_validation = (
+            tag == "val" and self.fixed_validation_noise
+            and getattr(getattr(self._trainer, "state", None), "fn", None) == "validate"
+        )
+        if standalone_validation:
+            # A standalone validate call has no training loader or trustworthy
+            # schedule position. Evaluate at beta=1; selection already ignores
+            # annealing. During fit retain the historical objective diagnostics.
+            base_beta = 1.0
+        elif effective_schedule == "cyclical":
             total_steps = self.trainer.estimated_stepping_batches
             base_beta = self.get_cyclical_beta(self.global_step, total_steps)
         elif effective_schedule == "linear":
@@ -485,7 +588,10 @@ class CVAELightningModule(VAELightningModule):
         prop_loss = torch.tensor(0.0, device=loss.device)
         if self.use_property_prediction and self.model.property_predictor is not None:
             # Sample z from posterior
-            z = self.model.reparameterize(mu, logvar)
+            if eps is None:
+                z = self.model.reparameterize(mu, logvar)
+            else:
+                z = self.model.reparameterize(mu, logvar, eps=eps)
             # Predict properties from latent
             y_pred = self.model.property_predictor(z)
             # MSE loss between predicted and actual labels
@@ -502,6 +608,7 @@ class CVAELightningModule(VAELightningModule):
             f"{tag}_recon": recon,
             f"{tag}_kld_std": kld_std,
             f"{tag}_kld_cond": kld_cond,
+            f"{tag}_kld_unclipped": kl_per_dim.mean(),
             f"{tag}_base_beta": base_beta,
             f"{tag}_effective_beta": effective_beta,
             f"{tag}_kl_per_dim_mean": kl_per_dim_mean.mean(),
@@ -510,6 +617,19 @@ class CVAELightningModule(VAELightningModule):
             f"{tag}_dim_penalty": dim_penalty,
             f"{tag}_active_dims": (kl_per_dim_mean > self.min_kl_per_dim).sum(),
         }
+
+        if tag == "val" and self.fixed_validation_noise:
+            # Give each molecule equal weight despite variable token lengths.
+            # Preserve the historical mean-over-dimensions KL units. Selection
+            # never includes free-bits, annealed beta, or auxiliary penalties.
+            token_loss = nn.functional.cross_entropy(
+                out.transpose(1, 2), tgt, ignore_index=self.tokenizer.pad_token_id,
+                reduction="none",
+            )
+            token_count = tgt.ne(self.tokenizer.pad_token_id).sum(dim=1).clamp_min(1)
+            selection_recon = (token_loss.sum(dim=1) / token_count).mean()
+            log_dict["val_selection_recon"] = selection_recon
+            log_dict["val_selection_loss"] = selection_recon + kl_per_dim.mean(dim=1).mean()
         
         if self.use_property_prediction:
             log_dict[f"{tag}_prop_loss"] = prop_loss
@@ -519,7 +639,8 @@ class CVAELightningModule(VAELightningModule):
 
         # Log per-batch values without aggregation to see variation across batches
         # sync_dist=True for distributed training, on_step=True to log each batch
-        self.log_dict(log_dict, prog_bar=True, on_step=False, on_epoch=True, sync_dist=True)
+        self.log_dict(log_dict, prog_bar=True, on_step=False, on_epoch=True, sync_dist=True,
+                      batch_size=seq.size(0))
 
         return loss
 
@@ -527,7 +648,7 @@ class CVAELightningModule(VAELightningModule):
         return self._shared_step(batch, "train")
 
     def validation_step(self, batch, batch_idx):
-        return self._shared_step(batch, "val")
+        return self._shared_step(batch, "val", batch_idx=batch_idx)
 
     def _load_pretrained(self, ckpt_path: str):
         ckpt = torch.load(ckpt_path, map_location="cpu")
@@ -739,6 +860,9 @@ def generate_molecules_with_labels(
             # Includes FiLM-modulated latent positions (1..max_len) PLUS a
             # dedicated label token at position max_len+1.
             memory = model._build_memory(z, labels)
+        elif getattr(model, "decoder_conditioning", None) is not None:
+            # Explicit D routing is shared with training, regardless of LoRA.
+            memory = model.build_decoder_memory(z, labels)
         else:
             # ── Baseline path: memory shape (max_len, B, d_model) ───────────
             if lora in ["both", "decoder_only"] and model.modulation is not None:

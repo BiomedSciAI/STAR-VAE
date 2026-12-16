@@ -1,9 +1,8 @@
 # Public SA-score ablation subset
 
 These configs define an executable, one-factor public reproduction subset. They
-are not asserted to be the exact historical Exp19 run configs. The historical
-YAML files are under `paper_results/` and contain local paths and, in several
-cases, reuse one CSV for training and validation.
+are not asserted to be exact historical ablation run configs. Historical local
+YAML files are not bundled in the public repository.
 
 The subset compares the integrated reference model with a model that disables
 only the learned conditional prior while retaining posterior/decoder FiLM

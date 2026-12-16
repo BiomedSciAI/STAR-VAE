@@ -17,7 +17,8 @@ CHECKSUM_MANIFEST="${REPO_ROOT}/checkpoints.sha256"
 ARCHIVE_NAME="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["archive"])' "${BUNDLE_MANIFEST}")"
 ARCHIVE_PATH="${REPO_ROOT}/${ARCHIVE_NAME}"
 ACCEPT_UNVERIFIED=false
-BOX_URL="https://ibm.ent.box.com/v/star-vae-checkpoints"
+MATERIALIZE_DELTAS=""
+BOX_URL="https://ibm.box.com/v/star-vae-checkpoints"
 
 usage() {
     printf '%s\n' \
@@ -26,15 +27,25 @@ usage() {
         "Options:" \
         "  --zip PATH                       Checkpoint ZIP (default: ${ARCHIVE_NAME})" \
         "  --dir PATH                       Destination checkpoint directory" \
+        "  --materialize-deltas SPEC        Optional: export delta checkpoints to standalone .ckpt" \
+        "                                   files after extraction (all, sa_conditioning/c1," \
+        "                                   sa_pooling_sensitivity/c1_pooling, sa_schedules/c2," \
+        "                                   chembl_bioactivity/c3, or model IDs)" \
         "  --accept-unverified-integrity    Allow an archive whose SHA-256 differs from the tested release" \
         "  -h, --help                       Show this help"
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --zip|--dir)
+        --zip|--dir|--materialize-deltas)
             [[ $# -ge 2 ]] || { printf 'Error: %s requires a value.\n' "$1" >&2; exit 2; }
-            if [[ "$1" == "--zip" ]]; then ARCHIVE_PATH="$2"; else CHECKPOINT_DIR="$2"; fi
+            if [[ "$1" == "--zip" ]]; then
+                ARCHIVE_PATH="$2"
+            elif [[ "$1" == "--dir" ]]; then
+                CHECKPOINT_DIR="$2"
+            else
+                MATERIALIZE_DELTAS="$2"
+            fi
             shift 2
             ;;
         --accept-unverified-integrity) ACCEPT_UNVERIFIED=true; shift ;;
@@ -206,6 +217,14 @@ trap - EXIT
 rm -rf "${stage}"
 
 printf 'Installed checkpoints in: %s\n' "${CHECKPOINT_DIR}"
+if [[ -n "${MATERIALIZE_DELTAS}" ]]; then
+    python3 "${REPO_ROOT}/scripts/materialize_delta_checkpoint.py" \
+        --checkpoint-dir "${CHECKPOINT_DIR}" \
+        --manifest "${BUNDLE_MANIFEST}" \
+        --select "${MATERIALIZE_DELTAS}"
+fi
 printf '%s\n' \
     'The original ZIP was retained.' \
+    'Delta checkpoints (.delta.pt) load directly in CVAELightningModule.load_from_checkpoint.' \
+    'To export standalone .ckpt files later, run: python3 scripts/materialize_delta_checkpoint.py --help' \
     'Only load these PyTorch checkpoints if you trust their source.'

@@ -22,7 +22,7 @@ maintainers = [
     {name = "Bum Chul Kwon", email = "bumchul.kwon@us.ibm.com"},
     {name = "Parthasarathy Suryanarayanan", email = "psuryan@us.ibm.com"},
 ]
-version = "1.0.0"
+version = "1.1.0"
 readme = "README.md"
 license = {file = "LICENSE"}
 # Python 3.11 matches torch 2.1.0 + CUDA 12.1 compatibility

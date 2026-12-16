@@ -110,11 +110,29 @@ def _installer_project(tmp_path, entries, *, manifest=None):
 
 def test_checkpoint_manifest_is_complete_and_excludes_unsupported_smiles_ablation():
     manifest, members = _expected_members()
-    assert manifest["archive"] == "star_vae_checkpoints_v1.0.0.zip"
-    assert len(manifest["models"]) == 20
-    assert len(members) == len(set(members)) == 22
+    assert manifest["archive"] == "star_vae_checkpoints_v1.1.0.zip"
+    assert manifest["version"] == "1.1.0"
+    assert len(manifest["models"]) == 212
+    assert len(members) == len(set(members)) == 218
     assert "ablations/a1_smiles_tokenization/last.ckpt" not in members
+    assert not any(member.endswith(".joblib") for member in members)
     assert "vae_pubchem80m/vocab.json" in members
+    assert "controlled_studies/vocabs/moses_vocab_selfies.json" in members
+    assert "controlled_studies/vocabs/moses_vocab_smiles.json" in members
+    assert "controlled_studies/sa_conditioning/full_seed7/selected.delta.pt" in members
+    assert "controlled_studies/sa_pooling_sensitivity/nonpadding_full_seed7/selected.delta.pt" in members
+    assert "controlled_studies/sa_schedules/joint_seed7/selected.delta.pt" in members
+    assert "controlled_studies/representation/moses_pretrain/selfies_seed7/selected.ckpt" in members
+    assert "controlled_studies/representation/sa_adapted/smiles_seed7/selected.ckpt" in members
+    assert "controlled_studies/chembl_bioactivity/ABL1_shuffled_seed7/selected.delta.pt" in members
+    delta_models = [
+        entry for entry in manifest["models"].values() if entry.get("format") == "delta"
+    ]
+    full_models = [
+        entry for entry in manifest["models"].values() if entry.get("format") == "full"
+    ]
+    assert len(delta_models) == 168
+    assert len(full_models) == 44
 
 
 def test_checkpoint_builder_is_deterministic(tmp_path):

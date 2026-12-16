@@ -296,8 +296,7 @@ class SMILESTokenizer(MolecularTokenizer):
     granularity of ``SELFIESTokenizer`` at the atom/bond level.
 
     Vocabulary must be built from a training corpus and passed as a
-    ``vocab`` dict or path to a JSON file.  Use
-    ``bmfm_sm_gen/scripts/exp19_build_smiles_vocab.py`` to generate it.
+    ``vocab`` dict or path to a JSON file.
     """
 
     # Matches: bracket atoms · Br/Cl (2-char) · B/C/N/O/S/P/F/I/b/c/n/o/s/p

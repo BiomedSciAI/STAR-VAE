@@ -65,10 +65,22 @@ class ConditionalTransformerVAE(nn.Module):
         use_conditional_prior: bool = False,
         modulation_scheme: str = "film",
         lora: str = None,  # both, encoder_only, decoder_only
-        use_property_prediction: bool = False,  # Priority 1: property prediction
+        use_property_prediction: bool = False,  # optional auxiliary property head
         use_vae: bool = True,  # A2 ablation: set False for deterministic AE
+        posterior_conditioning: bool | None = None,
+        decoder_conditioning: bool | None = None,
     ):
         super().__init__()
+        for name, flag in (("posterior_conditioning", posterior_conditioning),
+                           ("decoder_conditioning", decoder_conditioning)):
+            if flag is not None and not isinstance(flag, bool):
+                raise TypeError(f"{name} must be a bool or None (legacy)")
+        if decoder_conditioning is True and modulation_scheme not in {"film", "pgs"}:
+            raise ValueError("Decoder conditioning requires a modulation module")
+        # None preserves legacy routing. Explicit flags separate Q and D from
+        # each other and from adapter placement without changing tensor names.
+        self.posterior_conditioning = posterior_conditioning
+        self.decoder_conditioning = decoder_conditioning
         self.encoder = Encoder(
             vocab_size=vocab_size,
             d_model=d_model,
@@ -117,7 +129,7 @@ class ConditionalTransformerVAE(nn.Module):
             # "none" or unrecognised, no modulation; identity pass-through
             self.modulation = None
 
-        # Priority 1: Enhanced conditional prior with 2-layer MLPs
+        # Conditional prior with 2-layer MLPs
         # Only initialize if enabled to avoid DDP unused parameter errors
         if use_conditional_prior:
             hidden_dim = latent_dim // 2
@@ -147,7 +159,7 @@ class ConditionalTransformerVAE(nn.Module):
             self.conditional_prior_mu = None
             self.conditional_prior_logvar = None
         
-        # Priority 1: Property predictor for auxiliary loss
+        # Property predictor for auxiliary loss
         # Only initialize if enabled to avoid DDP unused parameter errors
         if use_property_prediction:
             hidden_dim = latent_dim // 2
@@ -169,6 +181,8 @@ class ConditionalTransformerVAE(nn.Module):
         return mu, logvar
 
     def encode_with_labels(self, src, labels):
+        if self.posterior_conditioning is False:
+            return self.encode(src)
         memory = self.encoder(src)  # (B, L, d_model)
         pooled = self._masked_pool(memory, src)
 
@@ -199,19 +213,28 @@ class ConditionalTransformerVAE(nn.Module):
         logvar = self.conditional_prior_logvar(labels)
         return mu, logvar
 
-    def reparameterize(self, mu, logvar):
+    def reparameterize(self, mu, logvar, eps=None):
         # Reparameterization trick (skipped when use_vae=False, deterministic AE)
         if not self.use_vae:
             return mu
         std = torch.exp(0.5 * logvar)
-        eps = torch.randn_like(std)
+        if eps is None:
+            eps = torch.randn_like(std)
+        elif eps.shape != std.shape or eps.device != std.device:
+            raise ValueError("Posterior noise must match the latent shape and device")
+        else:
+            eps = eps.to(dtype=std.dtype)
         return mu + eps * std
 
+    def build_decoder_memory(self, z, labels):
+        """Shared teacher-forced and explicit-route generation memory."""
+        use_labels = self.decoder_conditioning is not False and self.modulation is not None
+        zc = self.modulation(z, labels) if use_labels else z
+        z_hidden = self.latent_to_hidden(zc)
+        return z_hidden.unsqueeze(1).repeat(1, self.max_len, 1).transpose(0, 1)
+
     def decode_with_labels(self, z, tgt, labels):
-        zc = self.modulation(z, labels) if self.modulation is not None else z
-        z_hidden = self.latent_to_hidden(zc)  # (B, d_model)
-        memory = z_hidden.unsqueeze(1).repeat(1, self.max_len, 1)
-        memory = memory.transpose(0, 1)  # (max_len, B, d_model)
+        memory = self.build_decoder_memory(z, labels)
         output = self.decoder(tgt, memory)
         return output
     
@@ -222,16 +245,18 @@ class ConditionalTransformerVAE(nn.Module):
         output = self.decoder(tgt, memory)
         return output
 
-    def forward(self, src, tgt, labels):
-        # Conditioning is a model semantic; LoRA only controls adapter placement.
-        if self.modulation is not None:
+    def forward(self, src, tgt, labels, eps=None):
+        use_posterior_labels = self.posterior_conditioning
+        if use_posterior_labels is None:
+            use_posterior_labels = self.modulation is not None
+        if use_posterior_labels:
             mu, logvar = self.encode_with_labels(src, labels)
         else:
             mu, logvar = self.encode(src)
         
-        z = self.reparameterize(mu, logvar)
+        z = self.reparameterize(mu, logvar, eps=eps)
         
-        if self.modulation is not None:
+        if self.decoder_conditioning is not False and self.modulation is not None:
             output = self.decode_with_labels(z, tgt, labels)
         else:
             output = self.decode(z, tgt)

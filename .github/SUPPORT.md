@@ -13,9 +13,10 @@ directed to their respective providers. This project does not redistribute or
 provide support guarantees for those resources.
 
 For the publisher-supplied STAR-VAE checkpoint archive, report missing license
-notices, provenance defects, or questions about institutional distribution-rights
-to the maintainers rather than to dataset providers. The checkpoint archive is
-provided under OpenMDW-1.0. Datasets are separate and are not redistributed.
+notices, provenance defects, or questions about institutional distribution
+rights to the maintainers rather than to dataset providers. The checkpoint
+archive is provided under OpenMDW-1.0. Datasets are separate and are not
+redistributed.
 
 Do not report security vulnerabilities publicly. Follow [SECURITY.md](SECURITY.md).
 We maintain this research software on a best-effort basis. We do not offer a
